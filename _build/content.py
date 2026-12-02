@@ -83,63 +83,83 @@ PROJECTS = [
         "kind": "research",
         "title": "How Many Samples Does a Generative Evaluation Need?",
         "short": "certgen",
-        "subtitle": ("Intrinsic dimension and the design of distributional comparisons: "
-                     "prospective sample-size design and floor-corrected reporting for "
-                     "Wasserstein evaluations of generative models."),
+        "subtitle": ("Resolution floors, exact tests and the design of Wasserstein comparisons: "
+                     "what an evaluation of a generative model with n samples per side can "
+                     "resolve, decided from real data before any model is trained."),
         "status": ("preprint", "Preprint · in preparation for JMLR"),
         "context": "Graduation project · 2026",
         "repo": f"{GITHUB}/certgen",
         "pdf": "assets/papers/kahyaoglu-certgen-preprint.pdf",
-        "cover": "certgen/resolution_atlas.webp",
+        "cover": "certgen/overview.webp",
         "page": "certgen/page1.webp",
-        "card": ("Two independent real samples are already at a positive W₂ distance. certgen "
-                 "measures this resolution floor before any model is trained and turns it into "
-                 "a sample-size rule, a floor-corrected skill score and a certification limit."),
+        "card": ("Two independent samples of the same law are already at a positive W₂ distance: "
+                 "a floor that biases the plug-in distance upward. certgen measures it from real "
+                 "data before any model is trained and builds on it exact tests, detectable "
+                 "differences and a sample-size rule for comparing generators."),
         "metrics": [
-            ("≤ 1.15×", "plan-pullback bound vs exact W₂ on trained decoders"),
-            ("12–120×", "over-estimate of spectral-norm certificates"),
-            ("32 768", "largest sample size of the reference tables"),
-            ("8", "tabular benchmark encodings studied"),
+            ("30.5 %", "peak false-rejection rate of the re-split test at a nominal 5 %"),
+            ("0.966", "mean power of the comparisons predicted resolvable from real data"),
+            ("3.4×", "peak training variance as a multiple of sampling variance"),
+            ("12", "public tables in a pre-specified benchmark study"),
         ],
-        "tags": ["Optimal transport", "Wasserstein distance", "Intrinsic dimension",
+        "tags": ["Optimal transport", "Wasserstein distance", "Permutation tests",
                  "Power analysis", "Lean 4", "Python"],
         "overview": [
-            "Generative models are routinely compared through the distance between a real and a "
-            "synthetic sample, yet the sample size needed to resolve a difference of interest is "
-            "rarely determined. This work develops a framework for <em>designing</em> such "
-            "evaluations before data are collected, the way a power analysis designs an experiment.",
-            "Its central object is the <strong>resolution floor</strong>: the plug-in "
-            "2-Wasserstein distance between two disjoint real samples of equal size. It is strictly "
-            "positive and decays at a rate set by the intrinsic dimension of the data, so inverting "
-            "the fitted decay gives a prospective sample-size rule. Because that rule is valid only "
-            "where a single power law describes the decay, the method reports the size, power and "
-            "severity of a test for exactly that condition, and withholds a prescription otherwise.",
-            "The floor also yields a floor-corrected skill score, a two-sided test that exposes "
-            "memorisation, a minimum detectable difference at stated error rates and an "
-            "equivalence test. For latent-generative Wasserstein certificates, it determines the "
-            "dimension above which no certificate of the standard form can be informative.",
+            "Generative models are compared through the distance between a real and a synthetic "
+            "sample, but that distance is a measurement: it is biased upward, it fluctuates, and "
+            "the sample size needed to resolve a difference of interest is rarely determined. This "
+            "work develops the instruments that decide, from real data alone and before any model "
+            "is trained, what an evaluation with <em>n</em> rows per side can resolve, the way a "
+            "power analysis designs an experiment.",
+            "Its starting point is the <strong>resolution floor</strong>: two independent samples "
+            "of the same law are at a strictly positive 2-Wasserstein distance, which decays with "
+            "<em>n</em> at a rate set by an intrinsic dimension of the data. The floor is the bias "
+            "of the plug-in distance. For a generator that rescales the data law about its mean by "
+            "a factor λ and shifts it, that bias is exactly λ times the squared floor, so the "
+            "plug-in distance prefers a contracted copy of the data law to the data law itself, and "
+            "under-dispersion is the typical failure of generative models.",
+            "On this basis the work gives an exact permutation test of equality of laws, with the "
+            "smallest shift it detects in closed form; an equivalence test and an upper confidence "
+            "bound that need no model of the bias; and a sample-size rule for comparing two "
+            "generators that does not depend on the dimension. The natural alternative test, which "
+            "compares the observed distance with re-splits of the real data, rejected a fresh "
+            "sample of the data law in up to 30.5 % of trials at a nominal 5 %.",
+            "A study of twelve public tables and four encodings, under a protocol fixed in advance, "
+            "measures floor laws and resolution. On 60 trained tabular generators, the comparisons "
+            "that the design step declared resolvable from real data alone had mean power 0.966, "
+            "while training variance, which that step cannot see, reached 3.4 times the sampling "
+            "variance. For latent-generative Wasserstein certificates, the floor brackets the "
+            "statistical term, and a plan-pullback bound needs no Lipschitz constant.",
         ],
         "built": [
-            "<code>certgen</code>, a Python library (NumPy and SciPy only) with a command-line "
-            "interface: <code>design</code>, <code>resolve</code>, <code>evaluate</code>, <code>limit</code>.",
-            "One experiment script per measurement, each writing a JSON artifact; every number "
-            "in the manuscript is computed from those artifacts.",
-            "Lean 4 proofs of the formal statements, plus a Mathlib bridge that instantiates them "
-            "over the reals (Birkhoff–von Neumann reduction of the transport problem).",
-            "A test suite that checks the library, the manuscript's numbers, its references "
-            "against two bibliographic indexes, its figures and the Lean build records.",
+            "<code>certgen</code> 4.0.1, a Python library (NumPy and SciPy only) with a command-line "
+            "interface: <code>design</code>, <code>test</code>, <code>compare</code>, "
+            "<code>evaluate</code>, <code>limit</code>.",
+            "One experiment script per measurement, each writing a JSON artifact, under a benchmark "
+            "protocol whose screening rules were stated in advance; every number in the manuscript "
+            "is computed from those artifacts.",
+            "Lean 4 proofs of the formal statements, among them the exactness of the permutation "
+            "test and the scalar-affine identity, plus a Mathlib bridge that instantiates them over "
+            "the reals; the axioms of the exported results are pinned at build time.",
+            "A test suite that checks the library, the figures and the Lean build records, and that "
+            "every number in the manuscript comes from an artifact and every reference is verified "
+            "in two bibliographic indexes or by hand.",
         ],
         "figures": [
-            ("certgen/resolution_atlas.webp", "Resolution atlas: what an evaluation can resolve at each sample size."),
-            ("certgen/floor_laws.webp", "Measured floor laws f(n) on the benchmark encodings; admissible profiles follow a single power law."),
-            ("certgen/reference_tables.webp", "Reference tables r(d, N) behind the certification limit."),
-            ("certgen/curvature_test.webp", "Size and power of the curvature test for a single exponent."),
-            ("certgen/plan_pullback.webp", "The plan-pullback bound against the exact distance on trained decoders."),
+            ("certgen/overview.webp", "The system: a design step from real data alone fixes n, the level, the power and the margin before any model is trained; exact tests, an equivalence test and a skill score then evaluate the generated samples."),
+            ("certgen/affine.webp", "The plug-in criterion over dilations λ of the data law about its mean: its minimum lies at λ* < 1, so the plug-in distance prefers a contracted generator to the exact one at λ = 1."),
+            ("certgen/statistics.webp", "Power of the exact permutation test with five statistics against translations, contractions and changes of dependence, and against the Gaussian reference generator T2 on two benchmark tables."),
+            ("certgen/resolution_atlas.webp", "Resolution atlas: the ratio ρ²(n) of the benchmark cells by encoding, qualifying cells in colour. Above the dashed line an evaluation cannot resolve the gain of modelling every dependence between columns."),
+            ("certgen/prescription.webp", "The floor law beyond its fitting grid: the fitted law against floors measured on rows outside the pool, and the calibrated 90 % prescription intervals."),
+            ("certgen/trained_generators.webp", "Trained generators: observed rejection rates against the power predicted from real data alone, and training variance as a multiple of the sampling variance."),
+            ("certgen/statistical_term.webp", "The statistical term of latent-generative certificates for standard Gaussian laws, against its bracket by the floor."),
         ],
-        "code": "pip install -e .\ncertgen design real.csv --target 0.05 --severity\ncertgen evaluate real.csv generated.csv\ncertgen limit 4096 --dhat 12.3",
+        "code": ("pip install -e .\ncertgen design real.csv --n 2000 --delta 0.05\n"
+                 "certgen test real.csv generated.csv\ncertgen compare real.csv a.csv b.csv --n 1000\n"
+                 "certgen evaluate real.csv generated.csv"),
         "bibtex": ("@misc{kahyaoglu2026certgen,\n  author = {Kahyao{\\u{g}}lu, {\\\"O}mer},\n"
-                   "  title  = {How Many Samples Does a Generative Evaluation Need? Intrinsic "
-                   "Dimension and the Design of Distributional Comparisons},\n"
+                   "  title  = {How Many Samples Does a Generative Evaluation Need? Resolution "
+                   "Floors, Exact Tests and the Design of Wasserstein Comparisons},\n"
                    "  year   = {2026},\n  note   = {Preprint, in preparation},\n"
                    "  url    = {https://github.com/kahyaoglu20/certgen}\n}"),
     },
