@@ -124,6 +124,13 @@ def status_badge(p) -> str:
 def link_buttons(p, base: str, small=True, primary_page=True) -> str:
     sm = " sm" if small else ""
     out = []
+    if p["kind"] == "research":
+        out.append(f'<a class="btn primary{sm}" href="{base}{p["pdf"]}">{icon("file")} Read the paper (PDF)</a>')
+        if "pdf2" in p:
+            out.append(f'<a class="btn{sm}" href="{base}{p["pdf2"][1]}">{icon("file")} {esc(p["pdf2"][0])}</a>')
+        out.append(f'<a class="btn{sm}" href="{base}projects/{p["slug"]}/">Project page {icon("arrow")}</a>')
+        out.append(f'<a class="btn{sm}" href="{p["repo"]}">{icon("github")} Code</a>')
+        return '<div class="btn-row">' + "".join(out) + "</div>"
     if primary_page:
         out.append(f'<a class="btn primary{sm}" href="{base}projects/{p["slug"]}/">Read more {icon("arrow")}</a>')
     out.append(f'<a class="btn{sm}" href="{p["repo"]}">{icon("github")} Code</a>')
@@ -167,13 +174,10 @@ def home() -> str:
 
     papers = ""
     for p in research:
-        extra = ""
-        if "pdf2" in p:
-            extra = f'<a class="btn sm" href="{p["pdf2"][1]}">{icon("file")} {esc(p["pdf2"][0])}</a>'
-        btns = link_buttons(p, b).replace("</div>", extra + "</div>", 1) if extra else link_buttons(p, b)
+        btns = link_buttons(p, b)
         papers += f"""
       <article class="paper reveal" id="{p['slug']}">
-        <a class="thumb" href="projects/{p['slug']}/" aria-label="{esc(p['short'])}: project page"><img src="assets/img/{p['page']}" alt="First page of the manuscript" loading="lazy" width="1100" height="1424"></a>
+        <a class="thumb" href="{p['pdf']}" aria-label="{esc(p['short'])}: read the paper (PDF)"><img src="assets/img/{p['page']}" alt="First page of the manuscript" loading="lazy" width="1100" height="1424"></a>
         <div>
           <div class="meta">{status_badge(p)}<span class="ctx">{esc(p['context'])}</span></div>
           <h3><a href="projects/{p['slug']}/">{esc(p['title'])}</a></h3>
@@ -381,6 +385,16 @@ def project(p, prev, nxt) -> str:
     hero_src = p["cover"]
     hero_cls = "p-hero" if hero_src in dark_shots else "p-hero pad"
 
+    papers = ""
+    if p["kind"] == "research":
+        items = p.get("papers") or [("Manuscript", "PDF preprint", "The full manuscript.",
+                                     p["pdf"], p["page"])]
+        papers = '<section class="p-papers" aria-label="Papers">' + "".join(
+            f'<a class="p-paper" href="{b}{pdf}"><img src="{b}assets/img/{img}" alt="First page: {esc(name)}" '
+            f'width="1100" height="1424"><span><small>{esc(size)}</small><b>{esc(name)}</b><em>{esc(what)}</em>'
+            f'<i class="btn primary sm">{icon("file")} Read the PDF</i></span></a>'
+            for name, size, what, pdf, img in items) + "</section>"
+
     aside_btns = [f'<a class="btn primary" href="{p["repo"]}">{icon("github")} View code on GitHub</a>',
                   f'<a class="btn" href="{b}{p["pdf"]}">{icon("file")} {p.get("pdf_cta") or ("Read the manuscript" if p["kind"] == "research" else "Read the report")}</a>']
     if "pdf2" in p:
@@ -448,7 +462,7 @@ def project(p, prev, nxt) -> str:
       <div class="chips">{''.join(f'<span class="chip">{esc(t)}</span>' for t in p['tags'])}</div>
       {notice}
     </header>
-    <div class="{hero_cls}"><img src="{b}assets/img/{hero_src}" alt="{esc(p['figures'][0][1])}"></div>
+    {papers}<div class="{hero_cls}"><img src="{b}assets/img/{hero_src}" alt="{esc(p['figures'][0][1])}"></div>
     <div class="p-body">
       <div>
         <section class="prose"><h2>Overview</h2>{''.join(f'<p>{x}</p>' for x in p['overview'])}</section>
