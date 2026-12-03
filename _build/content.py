@@ -180,7 +180,7 @@ PROJECTS = [
         "short": "ABKSVD-RPCA",
         "subtitle": ("Why forgetting low-rank background models swallow targets that stop, how fast, "
                      "and what feedback that protects those targets can and cannot do."),
-        "status": ("preprint", "Preprint 2.0.0 · in preparation for IEEE SPL"),
+        "status": ("preprint", "Preprint 2.0.1 · in preparation for IEEE SPL"),
         "context": "Independent research · 2026",
         "repo": f"{GITHUB}/abksvd-rpca",
         "pdf": "assets/papers/kahyaoglu-abksvd-letter-preprint.pdf",
@@ -222,7 +222,7 @@ PROJECTS = [
             "10 of 10 videos.",
             "Protocols committed before the runs, including two clean tests on datasets that played "
             "no part in the design, and baselines equalised in grid size and post-processing.",
-            "A decision log (D1–D51), an experiment registry with negative results, and "
+            "A decision log (D1–D52), an experiment registry with negative results, and "
             "manuscripts whose every number is generated from raw results.",
         ],
         "results_table": {
