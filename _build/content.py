@@ -176,78 +176,85 @@ PROJECTS = [
     {
         "slug": "abksvd-rpca",
         "kind": "research",
-        "title": "Absorption and Lock-In in Tracker-Guided Streaming Subspace Background Models",
+        "title": "The Leverage Law of Absorption in Streaming Subspace Background Models, with Design Rules for Feedback",
         "short": "ABKSVD-RPCA",
-        "subtitle": ("Why forgetting low-rank background models swallow targets that stop, how "
-                     "tracker feedback prevents it, and when that feedback loop locks in its own errors."),
-        "status": ("preprint", "Preprint · in preparation for IEEE SPL"),
+        "subtitle": ("Why forgetting low-rank background models swallow targets that stop, how fast, "
+                     "and what feedback that protects those targets can and cannot do."),
+        "status": ("preprint", "Preprint 2.0.0 · in preparation for IEEE SPL"),
         "context": "Independent research · 2026",
         "repo": f"{GITHUB}/abksvd-rpca",
         "pdf": "assets/papers/kahyaoglu-abksvd-letter-preprint.pdf",
-        "pdf2": ("Extended version (31 pp.)", "assets/papers/kahyaoglu-abksvd-extended-preprint.pdf"),
+        "pdf2": ("Extended version (49 pp.)", "assets/papers/kahyaoglu-abksvd-extended-preprint.pdf"),
         "cover": "abksvd-rpca/console.webp",
         "page": "abksvd-rpca/page1.webp",
-        "card": ("An absorption law for forgetting subspace models, a closed-loop analysis of "
-                 "tracker feedback, and a pre-registered CDnet 2014 evaluation with four online "
-                 "RPCA baselines, shipped with a real-time operator console."),
+        "card": ("A law for how forgetting subspace models absorb stopped targets, design rules for "
+                 "feedback, and pre-registered tests on CDnet 2014, LASIESTA and SBM-RGBD, shipped "
+                 "with an operator console."),
         "metrics": [
-            ("2 frames", "median error of the absorption law (2 880 runs)"),
-            ("0.614", "IOM F-measure of the verified loop (vs 0.445)"),
-            ("4", "online subspace baselines on the same frames"),
-            ("8.3 ms", "per frame on one desktop core, no verifier"),
+            ("2 frames", "median error of the absorption law (2 880 synthetic runs)"),
+            ("0.83", "recall of stopped objects on LASIESTA (0.01 without feedback)"),
+            ("3", "video datasets, two of them never used in the design"),
+            ("8.3 ms", "per frame on one desktop core, no detector"),
         ],
-        "tags": ["Robust PCA", "Subspace tracking", "Recursive least squares", "Kalman filter",
+        "tags": ["Robust PCA", "Subspace tracking", "Recursive least squares", "Random matrices",
                  "Computer vision", "Python", "MATLAB"],
         "overview": [
             "Streaming low-rank background models (GRASTA, ReProCS/NORST, OR-PCA, incremental "
             "PCP) must forget in order to follow illumination and scene change, and the same "
             "forgetting turns any target that stops into background. When it leaves, it leaves a ghost.",
-            "The work shows that absorption has two mechanisms: a per-pixel recursive least-squares "
-            "ramp whose rate is the <strong>leverage</strong> of the current frame, independent of "
-            "target size, and a size-dependent rank-crossing cascade. The resulting law predicts "
-            "absorption from the background alone.",
-            "Feeding tracker beliefs back as masks prevents absorption but closes a loop that can "
-            "lock in model errors. The analysis shows that an expiry clock the error can reset "
-            "makes persistence exponential in the protection horizon, that the optimal horizon is "
-            "a quantile of the stop-duration law, and that a budgeted semantic verifier makes the "
-            "horizon non-binding.",
+            "Each pixel of such a model is learned by recursive least squares on the model's own "
+            "scores. A stopped target is therefore absorbed by a ramp whose gain is the "
+            "<strong>leverage</strong> of the current frame, whatever the target's size, unless its "
+            "leak first triggers a rank crossing, which a secular equation brackets with high probability.",
+            "For feedback that protects stopped targets, residuals alone cannot tell a stopped target "
+            "from a permanent background change, and verifying a track once makes every false "
+            "confirmation permanent. On CDnet 2014 and LASIESTA, re-running an object detector and "
+            "protecting its boxes retains stopped objects better than the tracker loop built around it.",
+            "The gain is not general. In the stopped-object category of SBM-RGBD, a second dataset "
+            "tested under a protocol fixed in advance, it does not recur, all three declared "
+            "predictions fail, and NORST and incremental PCP lead.",
         ],
         "built": [
-            "<code>abksvd</code>: a modular real-time system (sensors, masked incremental SVD, "
-            "detection, Kalman tracking, ONNX verifier, device profiles for Raspberry Pi 5, "
+            "<code>abksvd</code>: a modular system (sensors, masked incremental SVD, "
+            "detection, Kalman tracking, ONNX detector, device profiles for Raspberry Pi 5, "
             "Jetson Orin and RK3588) with a build-free web operator console.",
             "An evaluator that reproduces the official CDnet MATLAB confusion matrices exactly on "
             "10 of 10 videos.",
-            "Protocols written before the runs: front end frozen on a development split, policy "
-            "chosen by leave-one-video-out, five held-out categories evaluated once.",
-            "A decision log (D1–D29), an experiment registry with negative results, and two "
+            "Protocols committed before the runs, including two clean tests on datasets that played "
+            "no part in the design, and baselines equalised in grid size and post-processing.",
+            "A decision log (D1–D51), an experiment registry with negative results, and "
             "manuscripts whose every number is generated from raw results.",
         ],
         "results_table": {
-            "head": ["Method", "IOM F (test)", "Held-out F", "All 11 categories", "ms / frame"],
+            "head": ["Method", "CDnet IOM F", "LASIESTA F", "LASIESTA recall", "SBM-RGBD F"],
             "rows": [
-                ["<strong>Verified loop V2 (ours)</strong>", "<strong>0.614</strong>", "<strong>0.552</strong>", "<strong>0.603</strong>", "27.4"],
-                ["Loop without verifier V0 (ours)", "0.445", "0.526", "0.558", "8.3"],
-                ["No feedback (ours)", "0.417", "0.546", "0.542", "–"],
-                ["NORST", "0.458", "0.284", "0.423", "79"],
-                ["OR-PCA", "0.439", "0.417", "0.500", "2.6"],
-                ["incremental PCP", "0.331", "0.435", "0.465", "0.3"],
-                ["GRASTA", "0.241", "0.413", "0.419", "3.0"],
+                ["<strong>Detector boxes only (ours)</strong>", "<strong>0.646</strong>", "0.603", "<strong>0.83</strong>", "0.316"],
+                ["Verified tracker loop V2 (ours)", "0.614", "0.502", "0.19", "0.410"],
+                ["No feedback (ours)", "0.417", "0.504", "0.01", "0.310"],
+                ["NORST", "0.494", "0.526", "0.67", "0.532"],
+                ["OR-PCA", "0.501", "<strong>0.746</strong>", "0.07", "0.440"],
+                ["incremental PCP", "0.420", "0.734", "0.30", "<strong>0.536</strong>"],
+                ["GRASTA", "0.234", "0.579", "0.02", "0.362"],
             ],
-            "note": "CDnet 2014, official protocol. Baselines run by me on the same frames (MATLAB, 160×120).",
+            "note": ("IOM: CDnet's intermittent-object-motion category, used for validation. LASIESTA recall: pixels of "
+                     "stopped objects. SBM-RGBD F: its stopped-object category, six videos. Baselines "
+                     "run by me on the same frames, at the same grid budget (80 000 cells) and with the same "
+                     "post-processing."),
         },
         "figures": [
             ("abksvd-rpca/console.webp", "The operator console: live scene, confirmed tracks and model verdicts, pipeline timing and service-level ladder."),
+            ("abksvd-rpca/law.webp", "The law tested: synthetic absorption times against the prediction, and stopped pixels on two real datasets."),
+            ("abksvd-rpca/lasiesta.webp", "LASIESTA: recall of stopped-object pixels through two long stops."),
+            ("abksvd-rpca/family.webp", "Absorption time against onset time with the authors' code: GRASTA's does not depend on it, OR-PCA's grows."),
             ("abksvd-rpca/qualitative_short.webp", "Stopped objects on CDnet 2014: without feedback they are absorbed; the verified loop keeps them."),
-            ("abksvd-rpca/absorption.webp", "The absorption law against the implemented estimator."),
             ("abksvd-rpca/iom_bars.webp", "Intermittent-object-motion F-measure, per video."),
             ("abksvd-rpca/persistence.webp", "Persistence of locked-in errors as a function of the protection horizon."),
-            ("abksvd-rpca/retention.webp", "Retention of stopped foreground and ghost false positives over time."),
         ],
-        "code": "cd code/abksvd-rpca\npython -m pip install -e \".[all]\"\nabksvd demo        # live console at http://127.0.0.1:8765\nPYTHONPATH=src python -m pytest   # 77 tests",
+        "code": "cd code/abksvd-rpca\npython -m pip install -e \".[all]\"\nabksvd demo        # live console at http://127.0.0.1:8765\nPYTHONPATH=src python -m pytest   # 79 tests",
         "bibtex": ("@misc{kahyaoglu2026absorption,\n  author = {Kahyao{\\u{g}}lu, {\\\"O}mer},\n"
-                   "  title  = {Absorption and Lock-In in Tracker-Guided Streaming Subspace "
-                   "Background Models},\n  year   = {2026},\n  note   = {Preprint, in preparation},\n"
+                   "  title  = {The Leverage Law of Absorption in Streaming Subspace Background "
+                   "Models, with Design Rules for Feedback},\n  year   = {2026},\n"
+                   "  note   = {Preprint, in preparation},\n"
                    "  url    = {https://github.com/kahyaoglu20/abksvd-rpca}\n}"),
     },
     {
