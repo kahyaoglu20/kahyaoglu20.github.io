@@ -180,15 +180,15 @@ PROJECTS = [
         "short": "ABKSVD-RPCA",
         "subtitle": ("Why forgetting low-rank background models swallow targets that stop, how fast, "
                      "and what feedback that protects those targets can and cannot do."),
-        "status": ("preprint", "Preprint 2.1.0 · in preparation for IEEE SPL"),
+        "status": ("preprint", "Preprint 2.2.0 · in preparation for IEEE SPL"),
         "context": "Independent research · 2026",
         "repo": f"{GITHUB}/abksvd-rpca",
         "pdf": "assets/papers/kahyaoglu-abksvd-letter-preprint.pdf",
-        "pdf2": ("Extended version (49 pp.)", "assets/papers/kahyaoglu-abksvd-extended-preprint.pdf"),
+        "pdf2": ("Extended version (53 pp.)", "assets/papers/kahyaoglu-abksvd-extended-preprint.pdf"),
         "papers": [
-            ("Letter", "PDF · 4 pages", "The law, its tests, and what it implies for protecting stopped targets.",
+            ("Letter", "PDF · 4 pages + references", "The law, its tests, and what it implies for protecting stopped targets.",
              "assets/papers/kahyaoglu-abksvd-letter-preprint.pdf", "abksvd-rpca/page1.webp"),
-            ("Extended version", "PDF · 49 pages", "Full proofs, design rules for feedback, and every experiment.",
+            ("Extended version", "PDF · 53 pages", "Full proofs, design rules for feedback, and every experiment.",
              "assets/papers/kahyaoglu-abksvd-extended-preprint.pdf", "abksvd-rpca/page1-extended.webp"),
         ],
         "cover": "abksvd-rpca/console.webp",
@@ -209,16 +209,18 @@ PROJECTS = [
             "PCP) must forget in order to follow illumination and scene change, and the same "
             "forgetting turns any target that stops into background. When it leaves, it leaves a ghost.",
             "Each pixel of such a model is learned by recursive least squares on the model's own "
-            "scores. A stopped target is therefore absorbed by a ramp whose gain is the "
-            "<strong>leverage</strong> of the current frame, whatever the target's size, unless its "
+            "scores. A stopped target is therefore absorbed by a ramp whose gain follows from the "
+            "<strong>leverage</strong> of the frames and from how fast the scene changes, whatever the target's size, unless its "
             "leak first triggers a rank crossing, which a secular equation brackets with high probability.",
             "For feedback that protects stopped targets, residuals alone cannot tell a stopped target "
             "from a permanent background change, and verifying a track once makes every false "
             "confirmation permanent. On CDnet 2014 and LASIESTA, re-running an object detector and "
             "protecting its boxes retains stopped objects better than the tracker loop built around it.",
             "The gain is not general. In the stopped-object category of SBM-RGBD, a second dataset "
-            "tested under a protocol fixed in advance, it does not recur, all three declared "
-            "predictions fail, and NORST and incremental PCP lead.",
+            "tested under a protocol fixed in advance, it does not recur, and all three declared "
+            "predictions fail. SemanticBGS, which corrects the masks with a segmentation network on every frame, "
+            "has the highest F-measure on both datasets, but it does not stop the learning and loses the abandoned bag that "
+            "its network does not recognise.",
         ],
         "built": [
             "<code>abksvd</code>: a modular system (sensors, masked incremental SVD, "
@@ -228,18 +230,19 @@ PROJECTS = [
             "10 of 10 videos.",
             "Protocols committed before the runs, including two clean tests on datasets that played "
             "no part in the design, and baselines equalised in grid size and post-processing.",
-            "A decision log (D1–D53), an experiment registry with negative results, and "
+            "A decision log (D1–D55), an experiment registry with negative results, and "
             "manuscripts whose every number is generated from raw results.",
         ],
         "results_table": {
             "head": ["Method", "CDnet IOM F", "LASIESTA F", "LASIESTA recall", "SBM-RGBD F"],
             "rows": [
-                ["<strong>Detector boxes only (ours)</strong>", "<strong>0.646</strong>", "0.603", "<strong>0.83</strong>", "0.316"],
+                ["SemanticBGS on our masks", "0.644", "<strong>0.846</strong>", "<strong>0.85</strong>", "<strong>0.613</strong>"],
+                ["<strong>Detector boxes only (ours)</strong>", "<strong>0.646</strong>", "0.603", "0.83", "0.316"],
                 ["Verified tracker loop V2 (ours)", "0.614", "0.502", "0.19", "0.410"],
                 ["No feedback (ours)", "0.417", "0.504", "0.01", "0.310"],
                 ["NORST", "0.494", "0.526", "0.67", "0.532"],
-                ["OR-PCA", "0.501", "<strong>0.746</strong>", "0.07", "0.440"],
-                ["incremental PCP", "0.420", "0.734", "0.30", "<strong>0.536</strong>"],
+                ["OR-PCA", "0.501", "0.746", "0.07", "0.440"],
+                ["incremental PCP", "0.420", "0.734", "0.30", "0.536"],
                 ["GRASTA", "0.234", "0.579", "0.02", "0.362"],
             ],
             "note": ("IOM: CDnet's intermittent-object-motion category, used for validation. LASIESTA recall: pixels of "
@@ -249,7 +252,7 @@ PROJECTS = [
         },
         "figures": [
             ("abksvd-rpca/console.webp", "The operator console: live scene, confirmed tracks and model verdicts, pipeline timing and service-level ladder."),
-            ("abksvd-rpca/law.webp", "The law tested: synthetic absorption times against the prediction, and stopped pixels on two real datasets."),
+            ("abksvd-rpca/law.webp", "The law and the speed of the scene: predicted over measured absorption time on synthetic scenes."),
             ("abksvd-rpca/lasiesta.webp", "LASIESTA: recall of stopped-object pixels through two long stops."),
             ("abksvd-rpca/family.webp", "Absorption time against onset time with the authors' code: GRASTA's does not depend on it, OR-PCA's grows."),
             ("abksvd-rpca/qualitative_short.webp", "Stopped objects on CDnet 2014: without feedback they are absorbed; the verified loop keeps them."),
