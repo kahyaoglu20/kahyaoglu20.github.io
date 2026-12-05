@@ -173,11 +173,20 @@ PROJECTS = [
         "code": ("pip install -e .\ncertgen design real.csv --n 2000 --delta 0.05\n"
                  "certgen test real.csv generated.csv\ncertgen compare real.csv a.csv b.csv --n 1000\n"
                  "certgen evaluate real.csv generated.csv"),
-        "bibtex": ("@misc{kahyaoglu2026certgen,\n  author = {Kahyao{\\u{g}}lu, {\\\"O}mer},\n"
-                   "  title  = {How Many Samples Does a Generative Evaluation Need? Resolution "
-                   "Floors, Exact Tests and the Design of Wasserstein Comparisons},\n"
-                   "  year   = {2026},\n  note   = {Preprint, in preparation},\n"
-                   "  url    = {https://github.com/kahyaoglu20/certgen}\n}"),
+        "bibtex": ("@misc{kahyaoglu2026certgen,\n  author    = {Kahyao{\\u{g}}lu, {\\\"O}mer},\n"
+                   "  title     = {How Many Samples Does a Generative Evaluation Need? Resolution "
+                   "Floors, Exact Tests and the Design of {Wasserstein} Comparisons},\n"
+                   "  year      = {2026},\n  publisher = {Zenodo},\n"
+                   "  note      = {Preprint, version 5.1.0},\n"
+                   "  doi       = {10.5281/zenodo.24861930},\n"
+                   "  url       = {https://doi.org/10.5281/zenodo.24861930}\n}\n\n"
+                   "@misc{kahyaoglu2026certgensoftware,\n  author    = {Kahyao{\\u{g}}lu, {\\\"O}mer},\n"
+                   "  title     = {{certgen}: exact tests, detectable differences and sample-size "
+                   "design for evaluations of generative models},\n"
+                   "  year      = {2026},\n  publisher = {Zenodo},\n"
+                   "  note      = {Software, version 5.1.0},\n"
+                   "  doi       = {10.5281/zenodo.24862007},\n"
+                   "  url       = {https://doi.org/10.5281/zenodo.24862007}\n}"),
     },
     {
         "slug": "abksvd-rpca",
