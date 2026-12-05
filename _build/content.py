@@ -180,7 +180,7 @@ PROJECTS = [
         "short": "ABKSVD-RPCA",
         "subtitle": ("Why forgetting low-rank background models swallow targets that stop, how fast, "
                      "and what feedback that protects those targets can and cannot do."),
-        "status": ("preprint", "Preprint 2.2.0 · in preparation for IEEE SPL"),
+        "status": ("preprint", "Preprint 2.2.1 · in preparation for IEEE SPL"),
         "context": "Independent research · 2026",
         "repo": f"{GITHUB}/abksvd-rpca",
         "pdf": "assets/papers/kahyaoglu-abksvd-letter-preprint.pdf",
