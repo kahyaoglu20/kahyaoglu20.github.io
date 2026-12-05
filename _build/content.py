@@ -87,7 +87,7 @@ PROJECTS = [
         "subtitle": ("Resolution floors, exact tests and the design of Wasserstein comparisons: "
                      "what an evaluation of a generative model with n samples per side can "
                      "resolve, decided from real data before any model is trained."),
-        "status": ("preprint", "Preprint · in preparation for JMLR"),
+        "status": ("preprint", "Preprint 5.1.0 · in preparation for JMLR"),
         "context": "Graduation project · 2026",
         "repo": f"{GITHUB}/certgen",
         "pdf": "assets/papers/kahyaoglu-certgen-preprint.pdf",
@@ -99,7 +99,7 @@ PROJECTS = [
                  "differences and a sample-size rule for comparing generators."),
         "metrics": [
             ("30.5 %", "peak false-rejection rate of the re-split test at a nominal 5 %"),
-            ("0.966", "mean power of the comparisons predicted resolvable from real data"),
+            ("0.966", "mean held-out power of the comparisons declared resolvable"),
             ("3.4×", "peak training variance as a multiple of sampling variance"),
             ("12", "public tables in a pre-specified benchmark study"),
         ],
@@ -118,37 +118,43 @@ PROJECTS = [
             "of the plug-in distance. For a generator that rescales the data law about its mean by "
             "a factor λ and shifts it, that bias is exactly λ times the squared floor, so the "
             "plug-in distance prefers a contracted copy of the data law to the data law itself, and "
-            "under-dispersion is the typical failure of generative models. This scalar-affine "
-            "family is the largest family of maps on which the bias is known exactly, and a "
-            "correction by both floors removes it there. Off the family, the corrected distance "
+            "under-dispersion is the typical failure of generative models. No larger family of "
+            "maps keeps the plug-in squared distance an affine function of its value at the "
+            "identity, and on this scalar-affine family a correction by both floors removes the "
+            "bias. Off the family, the corrected distance "
             "estimates a target that moves with <em>n</em>, and its gap to the distance is "
             "bounded.",
-            "On this basis the work gives an exact permutation test of equality of laws, with the "
-            "smallest shift it detects in closed form; an equivalence test and an upper confidence "
-            "bound that need no model of the bias; and a sample-size rule for comparing two "
+            "On this basis the work gives an exact permutation test of equality of laws; the "
+            "minimum detectable translation of a distribution-free test, in closed form; an "
+            "equivalence test and an upper confidence bound that need no model of the bias, valid "
+            "asymptotically and, for laws on a bounded set, at every sample size; and a "
+            "sample-size rule for comparing two "
             "generators whose precision does not depend on the dimension. The natural alternative "
             "test, which "
             "compares the observed distance with re-splits of the real data, rejected a fresh "
             "sample of the data law in up to 30.5 % of trials at a nominal 5 %.",
             "A study of twelve public tables and four encodings, under a protocol fixed in advance, "
             "measures floor laws and resolution. On 60 trained tabular generators, the comparisons "
-            "that the design step declared resolvable from real data alone had mean power 0.966, "
-            "while training variance, which that step cannot see, reached 3.4 times the sampling "
+            "that the design step declared resolvable had mean power 0.966 on held-out "
+            "evaluations, while training variance, which that step cannot see, reached 3.4 times "
+            "the sampling "
             "variance. For latent-generative Wasserstein certificates, the floor brackets the "
             "statistical term, and a plan-pullback bound needs no Lipschitz constant.",
         ],
         "built": [
-            "<code>certgen</code> 5.0.0, a Python library (NumPy and SciPy only) with a command-line "
+            "<code>certgen</code> 5.1.0, a Python library (NumPy and SciPy only) with a command-line "
             "interface: <code>design</code>, <code>test</code>, <code>compare</code>, "
             "<code>evaluate</code>, <code>limit</code>.",
             "One experiment script per measurement, each writing a JSON artifact, under a benchmark "
             "protocol whose screening rules were stated in advance; every number in the manuscript "
             "is computed from those artifacts.",
             "Lean 4 proofs of every proposition, corollary and lemma of the manuscript: a core "
-            "without dependencies and a Mathlib bridge. The bridge names each of the 70 formal "
+            "without dependencies and a Mathlib bridge. The bridge names each of the 88 formal "
             "statements after its number in the paper, among them the characterisation of the "
-            "scalar-affine family, the exactness of the permutation test and the identity of the "
-            "plug-in distance with the Wasserstein distance of the empirical measures. The axioms "
+            "scalar-affine family, the exactness of the permutation test, the identity of the "
+            "plug-in distance with the Wasserstein distance of the empirical measures, and the "
+            "bounded differences of the optimal transport cost on which the bound for laws on a "
+            "bounded set rests. The axioms "
             "of every statement are pinned at build time, and the cited theorems that the proofs "
             "use enter as explicit hypotheses.",
             "A test suite that checks the library, the figures and the Lean build records, and that "
