@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>certgen — Ömer Kahyaoğlu</title>
+<meta name="description" content="Two independent samples of the same law are already at a positive W₂ distance: a floor that biases the plug-in distance upward. certgen measures it from real data before any model is trained and builds on it exact tests, detectable differences and a sample-size rule for comparing generators.">
+<meta name="author" content="Ömer Kahyaoğlu">
+<link rel="canonical" href="https://kahyaoglu20.github.io/projects/certgen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="certgen — Ömer Kahyaoğlu">
+<meta property="og:description" content="Two independent samples of the same law are already at a positive W₂ distance: a floor that biases the plug-in distance upward. certgen measures it from real data before any model is trained and builds on it exact tests, detectable differences and a sample-size rule for comparing generators.">
+<meta property="og:url" content="https://kahyaoglu20.github.io/projects/certgen/">
+<meta property="og:image" content="https://kahyaoglu20.github.io/assets/img/certgen/overview.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8f7f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ömer Kahyaoğlu", "jobTitle": "Mathematical Engineering student", "url": "https://kahyaoglu20.github.io", "email": "mailto:math.kahyaoglu@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "İstanbul Technical University"}, "sameAs": ["https://github.com/kahyaoglu20", "https://www.linkedin.com/in/omerkahyaoglu/", "https://www.instagram.com/omerkahyaoglu_/"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../index.html#top" aria-label="Home">
+      <span class="mono-mark">ÖK</span>
+      <span>Ömer Kahyaoğlu<small>Mathematical Engineering · ITU</small></span>
+    </a>
+    <ul class="nav-links" id="nav-links"><li><a href="../../index.html#about">About</a></li><li><a href="../../index.html#research">Research</a></li><li><a href="../../index.html#projects">Projects</a></li><li><a href="../../index.html#notes">Notes</a></li><li><a href="../../index.html#cv">CV</a></li><li><a href="../../index.html#contact">Contact</a></li></ul>
+    <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-controls="nav-links" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> / <a href="../../index.html#research">Research</a> / certgen</nav>
+    <header class="p-head">
+      <div class="meta"><span class="badge preprint">Preprint 5.1.0 · in preparation for JMLR</span><span class="ctx">Graduation project · 2026</span></div>
+      <h1>How Many Samples Does a Generative Evaluation Need?</h1>
+      <p class="sub">Resolution floors, exact tests and the design of Wasserstein comparisons: what an evaluation of a generative model with n samples per side can resolve, decided from real data before any model is trained.</p>
+      <div class="chips"><span class="chip">Optimal transport</span><span class="chip">Wasserstein distance</span><span class="chip">Permutation tests</span><span class="chip">Power analysis</span><span class="chip">Lean 4</span><span class="chip">Python</span></div>
+      <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span><strong>Preprint, work in progress.</strong> This manuscript has not yet been peer-reviewed or reviewed by my advisor; its methods, results and wording may change. Please cite it as a preprint.</span></div>
+    </header>
+    <section class="p-papers" aria-label="Papers"><a class="p-paper" href="../../assets/papers/kahyaoglu-certgen-preprint.pdf"><img src="../../assets/img/certgen/page1.webp" alt="First page: Manuscript" width="1100" height="1424"><span><small>PDF preprint</small><b>Manuscript</b><em>The full manuscript.</em><i class="btn primary sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg> Read the PDF</i></span></a></section><div class="p-hero pad"><img src="../../assets/img/certgen/overview.webp" alt="The system: a design step from real data alone fixes n, the level, the power and the margin before any model is trained; exact tests, an equivalence test and a skill score then evaluate the generated samples."></div>
+    <div class="p-body">
+      <div>
+        <section class="prose"><h2>Overview</h2><p>Generative models are compared through the distance between a real and a synthetic sample, but that distance is a measurement: it is biased upward, it fluctuates, and the sample size needed to resolve a difference of interest is rarely determined. This work develops the instruments that decide, from real data alone and before any model is trained, what an evaluation with <em>n</em> rows per side can resolve, the way a power analysis designs an experiment.</p><p>Its starting point is the <strong>resolution floor</strong>: two independent samples of the same law are at a strictly positive 2-Wasserstein distance, which decays with <em>n</em> at a rate set by an intrinsic dimension of the data. The floor is the bias of the plug-in distance. For a generator that rescales the data law about its mean by a factor λ and shifts it, that bias is exactly λ times the squared floor, so the plug-in distance prefers a contracted copy of the data law to the data law itself, and under-dispersion is the typical failure of generative models. No larger family of maps keeps the plug-in squared distance an affine function of its value at the identity, and on this scalar-affine family a correction by both floors removes the bias. Off the family, the corrected distance estimates a target that moves with <em>n</em>, and its gap to the distance is bounded.</p><p>On this basis the work gives an exact permutation test of equality of laws; the minimum detectable translation of a distribution-free test, in closed form; an equivalence test and an upper confidence bound that need no model of the bias, valid asymptotically and, for laws on a bounded set, at every sample size; and a sample-size rule for comparing two generators whose precision does not depend on the dimension. The natural alternative test, which compares the observed distance with re-splits of the real data, rejected a fresh sample of the data law in up to 30.5 % of trials at a nominal 5 %.</p><p>A study of twelve public tables and four encodings, under a protocol fixed in advance, measures floor laws and resolution. On 60 trained tabular generators, the comparisons that the design step declared resolvable had mean power 0.966 on held-out evaluations, while training variance, which that step cannot see, reached 3.4 times the sampling variance. For latent-generative Wasserstein certificates, the floor brackets the statistical term, and a plan-pullback bound needs no Lipschitz constant.</p></section>
+        <section><h2>What I built</h2><ul class="ticks"><li><code>certgen</code> 5.1.0, a Python library (NumPy and SciPy only) with a command-line interface: <code>design</code>, <code>test</code>, <code>compare</code>, <code>evaluate</code>, <code>limit</code>.</li><li>One experiment script per measurement, each writing a JSON artifact, under a benchmark protocol whose screening rules were stated in advance; every number in the manuscript is computed from those artifacts.</li><li>Lean 4 proofs of every proposition, corollary and lemma of the manuscript: a core without dependencies and a Mathlib bridge. The bridge names each of the 88 formal statements after its number in the paper, among them the characterisation of the scalar-affine family, the exactness of the permutation test, the identity of the plug-in distance with the Wasserstein distance of the empirical measures, and the bounded differences of the optimal transport cost on which the bound for laws on a bounded set rests. The axioms of every statement are pinned at build time, and the cited theorems that the proofs use enter as explicit hypotheses.</li><li>A test suite that checks the library, the figures and the Lean build records, and that every number in the manuscript comes from an artifact and every reference is verified in two bibliographic indexes or by hand.</li></ul></section>
+        
+        
+        <section><h2>Figures</h2><div class="gallery"><figure class="reveal"><button type="button" data-zoom="../../assets/img/certgen/affine.webp" data-caption="The plug-in criterion over dilations λ of the data law about its mean: its minimum lies at λ* &lt; 1, so the plug-in distance prefers a contracted generator to the exact one at λ = 1." aria-label="Enlarge figure 1"><img src="../../assets/img/certgen/affine.webp" alt="The plug-in criterion over dilations λ of the data law about its mean: its minimum lies at λ* &lt; 1, so the plug-in distance prefers a contracted generator to the exact one at λ = 1." loading="lazy"></button><figcaption><b>Fig. 1</b>The plug-in criterion over dilations λ of the data law about its mean: its minimum lies at λ* &lt; 1, so the plug-in distance prefers a contracted generator to the exact one at λ = 1.</figcaption></figure><figure class="reveal"><button type="button" data-zoom="../../assets/img/certgen/statistics.webp" data-caption="Power of the exact permutation test with five statistics, and of the classifier test and MMDAgg on the same draws, against translations, contractions and changes of dependence, and against the Gaussian reference generator T2 on two benchmark tables." aria-label="Enlarge figure 2"><img src="../../assets/img/certgen/statistics.webp" alt="Power of the exact permutation test with five statistics, and of the classifier test and MMDAgg on the same draws, against translations, contractions and changes of dependence, and against the Gaussian reference generator T2 on two benchmark tables." loading="lazy"></button><figcaption><b>Fig. 2</b>Power of the exact permutation test with five statistics, and of the classifier test and MMDAgg on the same draws, against translations, contractions and changes of dependence, and against the Gaussian reference generator T2 on two benchmark tables.</figcaption></figure><figure class="reveal"><button type="button" data-zoom="../../assets/img/certgen/resolution_atlas.webp" data-caption="Resolution atlas: the ratio ρ²(n) of the benchmark cells by encoding, qualifying cells in colour. Above the dashed line an evaluation cannot resolve the gain of modelling every dependence between columns." aria-label="Enlarge figure 3"><img src="../../assets/img/certgen/resolution_atlas.webp" alt="Resolution atlas: the ratio ρ²(n) of the benchmark cells by encoding, qualifying cells in colour. Above the dashed line an evaluation cannot resolve the gain of modelling every dependence between columns." loading="lazy"></button><figcaption><b>Fig. 3</b>Resolution atlas: the ratio ρ²(n) of the benchmark cells by encoding, qualifying cells in colour. Above the dashed line an evaluation cannot resolve the gain of modelling every dependence between columns.</figcaption></figure><figure class="reveal"><button type="button" data-zoom="../../assets/img/certgen/prescription.webp" data-caption="The floor law beyond its fitting grid: the fitted law against floors measured on rows outside the pool, and the calibrated 90 % prescription intervals with the specification envelope." aria-label="Enlarge figure 4"><img src="../../assets/img/certgen/prescription.webp" alt="The floor law beyond its fitting grid: the fitted law against floors measured on rows outside the pool, and the calibrated 90 % prescription intervals with the specification envelope." loading="lazy"></button><figcaption><b>Fig. 4</b>The floor law beyond its fitting grid: the fitted law against floors measured on rows outside the pool, and the calibrated 90 % prescription intervals with the specification envelope.</figcaption></figure><figure class="reveal"><button type="button" data-zoom="../../assets/img/certgen/trained_generators.webp" data-caption="Trained generators: observed rejection rates against the power predicted from real data alone, training variance as a multiple of the sampling variance, and the change of the debiased squared distance with n." aria-label="Enlarge figure 5"><img src="../../assets/img/certgen/trained_generators.webp" alt="Trained generators: observed rejection rates against the power predicted from real data alone, training variance as a multiple of the sampling variance, and the change of the debiased squared distance with n." loading="lazy"></button><figcaption><b>Fig. 5</b>Trained generators: observed rejection rates against the power predicted from real data alone, training variance as a multiple of the sampling variance, and the change of the debiased squared distance with n.</figcaption></figure><figure class="reveal"><button type="button" data-zoom="../../assets/img/certgen/statistical_term.webp" data-caption="The statistical term of latent-generative certificates for standard Gaussian laws, against its bracket by the floor." aria-label="Enlarge figure 6"><img src="../../assets/img/certgen/statistical_term.webp" alt="The statistical term of latent-generative certificates for standard Gaussian laws, against its bracket by the floor." loading="lazy"></button><figcaption><b>Fig. 6</b>The statistical term of latent-generative certificates for standard Gaussian laws, against its bracket by the floor.</figcaption></figure></div></section>
+        <section><h2>Run it</h2><pre class="code"><span class="p">$ </span>pip install -e .
+<span class="p">$ </span>certgen design real.csv --n 2000 --delta 0.05
+<span class="p">$ </span>certgen test real.csv generated.csv
+<span class="p">$ </span>certgen compare real.csv a.csv b.csv --n 1000
+<span class="p">$ </span>certgen evaluate real.csv generated.csv
+</pre></section>
+        <section><h2>Cite</h2><div class="cite"><button class="copy" type="button" data-copy="bib-certgen">Copy</button><pre class="code" id="bib-certgen">@misc{kahyaoglu2026certgen,
+  author    = {Kahyao{\u{g}}lu, {\&quot;O}mer},
+  title     = {How Many Samples Does a Generative Evaluation Need? Resolution Floors, Exact Tests and the Design of {Wasserstein} Comparisons},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Preprint, version 5.1.0},
+  doi       = {10.5281/zenodo.24861930},
+  url       = {https://doi.org/10.5281/zenodo.24861930}
+}
+
+@misc{kahyaoglu2026certgensoftware,
+  author    = {Kahyao{\u{g}}lu, {\&quot;O}mer},
+  title     = {{certgen}: exact tests, detectable differences and sample-size design for evaluations of generative models},
+  year      = {2026},
+  publisher = {Zenodo},
+  note      = {Software, version 5.1.0},
+  doi       = {10.5281/zenodo.24862007},
+  url       = {https://doi.org/10.5281/zenodo.24862007}
+}</pre></div></section>
+      </div>
+      <aside class="p-aside">
+        <div class="metric-list"><div><b>30.5 %</b><span>peak false-rejection rate of the re-split test at a nominal 5 %</span></div><div><b>0.966</b><span>mean held-out power of the comparisons declared resolvable</span></div><div><b>3.4×</b><span>peak training variance as a multiple of sampling variance</span></div><div><b>12</b><span>public tables in a pre-specified benchmark study</span></div></div>
+        <a class="btn primary" href="https://github.com/kahyaoglu20/certgen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg> View code on GitHub</a><a class="btn" href="../../assets/papers/kahyaoglu-certgen-preprint.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg> Read the manuscript</a>
+        
+      </aside>
+    </div>
+    <nav class="pn" aria-label="More projects"><a href="../../index.html#research"><span>← Back</span><b>All work</b></a><a class="next" href="../../projects/mth-tracker/"><span>Next →</span><b>MTH Tracker</b></a></nav>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 Ömer Kahyaoğlu · İstanbul, Türkiye</span>
+    <span><a href="https://github.com/kahyaoglu20/kahyaoglu20.github.io">Site source</a> · Built by hand, hosted on GitHub Pages</span>
+  </div>
+</footer>
+<script src="../../assets/js/site.js" defer></script>
+</body>
+</html>
