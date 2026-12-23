@@ -401,6 +401,9 @@ def project(p, prev, nxt) -> str:
         aside_btns.append(f'<a class="btn" href="{b}{p["pdf2"][1]}">{icon("file")} {esc(p["pdf2"][0])}</a>')
     if "live" in p:
         aside_btns.append(f'<a class="btn" href="{b}{p["live"][1]}">{icon("play")} {esc(p["live"][0])}</a>')
+    for ic, label, url in p.get("files", []):
+        href = url if url.startswith("https://") else b + url
+        aside_btns.append(f'<a class="btn" href="{href}"{"" if href == url else " download"}>{icon(ic)} {esc(label)}</a>')
     metric_list = "".join(f"<div><b>{esc(v)}</b><span>{esc(k)}</span></div>" for v, k in p["metrics"])
 
     notice = ""

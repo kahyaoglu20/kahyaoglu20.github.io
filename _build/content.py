@@ -64,8 +64,8 @@ PRINCIPLES = [
      "Evaluation protocols, data splits and acceptance criteria are written down before the runs "
      "they govern; deviations are logged as dated decisions."),
     ("Proofs that compile",
-     "Where an argument can be formalised, I formalise it. Every proposition, corollary and "
-     "lemma of the certgen manuscript is proved in Lean 4, with its axioms pinned at build "
+     "Where an argument can be formalised, I formalise it. Every theorem, proposition, corollary "
+     "and lemma of the certgen manuscript is proved in Lean 4, with its axioms pinned at build "
      "time."),
     ("Negative results stay in",
      "Experiment registries record failed and exploratory runs too, and my research "
@@ -86,22 +86,37 @@ PROJECTS = [
         "short": "certgen",
         "subtitle": ("Resolution floors, exact tests and the design of Wasserstein comparisons: "
                      "what an evaluation of a generative model with n samples per side can "
-                     "resolve, decided from real data before any model is trained."),
-        "status": ("preprint", "Preprint 5.1.0 · in preparation for JMLR"),
+                     "resolve, and how many rows it needs."),
+        "status": ("preprint", "Preprint 5.2.0 · in preparation for JMLR"),
         "context": "Graduation project · 2026",
         "repo": f"{GITHUB}/certgen",
         "pdf": "assets/papers/kahyaoglu-certgen-preprint.pdf",
+        "pdf2": ("Graduation report (PDF)", "assets/papers/kahyaoglu-certgen-report.pdf"),
+        "papers": [
+            ("Manuscript", "Preprint 5.2.0 · 75 pages",
+             "The full manuscript, with proofs and experimental details.",
+             "assets/papers/kahyaoglu-certgen-preprint.pdf", "certgen/page1.webp"),
+            ("Graduation-project report", "MAT 4901E · December 2026 · 84 pages",
+             "The same work in the report format of my department; also available in Word.",
+             "assets/papers/kahyaoglu-certgen-report.pdf", "certgen/report1.webp"),
+        ],
+        "files": [
+            ("download", "Graduation report (Word)", "assets/papers/kahyaoglu-certgen-report.docx"),
+            ("file", "LaTeX source", f"{GITHUB}/certgen/tree/main/paper"),
+            ("github", "Release 5.2.0", f"{GITHUB}/certgen/releases/tag/v5.2.0"),
+            ("external", "Archive on Zenodo", "https://doi.org/10.5281/zenodo.25584417"),
+        ],
         "cover": "certgen/overview.webp",
         "page": "certgen/page1.webp",
         "card": ("Two independent samples of the same law are already at a positive W₂ distance: "
-                 "a floor that biases the plug-in distance upward. certgen measures it from real "
-                 "data before any model is trained and builds on it exact tests, detectable "
-                 "differences and a sample-size rule for comparing generators."),
+                 "a floor that biases the plug-in distance upward. certgen measures the floor and "
+                 "builds on it exact tests, detectable differences, a variance bound that holds at "
+                 "every sample size and a sample-size rule for comparing generators."),
         "metrics": [
             ("30.5 %", "peak false-rejection rate of the re-split test at a nominal 5 %"),
-            ("0.966", "mean held-out power of the comparisons declared resolvable"),
-            ("3.4×", "peak training variance as a multiple of sampling variance"),
-            ("12", "public tables in a pre-specified benchmark study"),
+            ("240", "trained generators on 16 encoded tables"),
+            ("1.71×", "predicted median saving in real rows with four generated rows per real row"),
+            ("13.3×", "peak training variance as a multiple of sampling variance"),
         ],
         "tags": ["Optimal transport", "Wasserstein distance", "Permutation tests",
                  "Power analysis", "Lean 4", "Python"],
@@ -109,9 +124,10 @@ PROJECTS = [
             "Generative models are compared through the distance between a real and a synthetic "
             "sample, but that distance is a measurement: it is biased upward, it fluctuates, and "
             "the sample size needed to resolve a difference of interest is rarely determined. This "
-            "work develops the instruments that decide, from real data alone and before any model "
-            "is trained, what an evaluation with <em>n</em> rows per side can resolve, the way a "
-            "power analysis designs an experiment.",
+            "work develops the instruments that say what an evaluation with <em>n</em> rows per side "
+            "can resolve, the way a power analysis designs an experiment: first as an order of "
+            "magnitude from real data, before any model is trained, then from a short pilot on the "
+            "trained models.",
             "Its starting point is the <strong>resolution floor</strong>: two independent samples "
             "of the same law are at a strictly positive 2-Wasserstein distance, which decays with "
             "<em>n</em> at a rate set by an intrinsic dimension of the data. The floor is the bias "
@@ -124,34 +140,41 @@ PROJECTS = [
             "bias. Off the family, the corrected distance "
             "estimates a target that moves with <em>n</em>, and its gap to the distance is "
             "bounded.",
-            "On this basis the work gives an exact permutation test of equality of laws; the "
-            "minimum detectable translation of a distribution-free test, in closed form; an "
+            "The dual potentials of one evaluation bound the variance of the distance at every "
+            "sample size and for every law with fourth moments. On this basis the work gives an "
+            "exact permutation test of equality of laws; the minimum detectable translation of a "
+            "moment test, in closed form; an "
             "equivalence test and an upper confidence bound that need no model of the bias, valid "
             "asymptotically and, for laws on a bounded set, at every sample size; and a "
             "sample-size rule for comparing two "
             "generators whose precision does not depend on the dimension. The natural alternative "
             "test, which "
             "compares the observed distance with re-splits of the real data, rejected a fresh "
-            "sample of the data law in up to 30.5 % of trials at a nominal 5 %.",
+            "sample of the data law in up to 30.5 % of trials at a nominal 5 %. Generated rows are "
+            "free: four per real row cut the real rows a comparison needs by a predicted median "
+            "factor of 1.71.",
             "A study of twelve public tables and four encodings, under a protocol fixed in advance, "
-            "measures floor laws and resolution. On 60 trained tabular generators, the comparisons "
-            "that the design step declared resolvable had mean power 0.966 on held-out "
-            "evaluations, while training variance, which that step cannot see, reached 3.4 times "
-            "the sampling "
-            "variance. For latent-generative Wasserstein certificates, the floor brackets the "
+            "measures floor laws, resolution and the rows that a target difference needs. On 240 "
+            "trained generators and 16 encoded tables, some with categorical columns, the median "
+            "spread of the comparisons followed the sample-size rule within 21 % on each. A pilot "
+            "on real data alone, however, misjudged the spread of trained models by factors from "
+            "0.11 to 13.8; a short pilot on the models themselves lowered the error of the "
+            "predicted power by 36 % in a confirmatory study. Training variance reached 13.3 times "
+            "the sampling variance. For latent-generative Wasserstein certificates, the floor brackets the "
             "statistical term, and a plan-pullback bound needs no Lipschitz constant.",
         ],
         "built": [
-            "<code>certgen</code> 5.1.0, a Python library (NumPy and SciPy only) with a command-line "
+            "<code>certgen</code> 5.2.0, a Python library (NumPy and SciPy only) with a command-line "
             "interface: <code>design</code>, <code>test</code>, <code>compare</code>, "
             "<code>evaluate</code>, <code>limit</code>.",
             "One experiment script per measurement, each writing a JSON artifact, under a benchmark "
             "protocol whose screening rules were stated in advance; every number in the manuscript "
             "is computed from those artifacts.",
-            "Lean 4 proofs of every proposition, corollary and lemma of the manuscript: a core "
-            "without dependencies and a Mathlib bridge. The bridge names each of the 88 formal "
+            "Lean 4 proofs of every theorem, proposition, corollary and lemma of the manuscript: a core "
+            "without dependencies and a Mathlib bridge. The bridge names each of the 106 formal "
             "statements after its number in the paper, among them the characterisation of the "
-            "scalar-affine family, the exactness of the permutation test, the identity of the "
+            "scalar-affine family, the variance bound at every sample size, the case of unequal "
+            "sample sizes, the exactness of the permutation test, the identity of the "
             "plug-in distance with the Wasserstein distance of the empirical measures, and the "
             "bounded differences of the optimal transport cost on which the bound for laws on a "
             "bounded set rests. The axioms "
@@ -162,7 +185,7 @@ PROJECTS = [
             "in two bibliographic indexes or by hand.",
         ],
         "figures": [
-            ("certgen/overview.webp", "The system: a design step from real data alone fixes n, the level, the power and the margin before any model is trained; exact tests, an equivalence test and a skill score then evaluate the generated samples."),
+            ("certgen/overview.webp", "The system: a design step from real data alone fixes the level, the power, the margin and a first n before any model is trained; exact tests, an equivalence test and a skill score then evaluate the generated samples, with more generated than real rows where real rows are scarce."),
             ("certgen/affine.webp", "The plug-in criterion over dilations λ of the data law about its mean: its minimum lies at λ* < 1, so the plug-in distance prefers a contracted generator to the exact one at λ = 1."),
             ("certgen/statistics.webp", "Power of the exact permutation test with five statistics, and of the classifier test and MMDAgg on the same draws, against translations, contractions and changes of dependence, and against the Gaussian reference generator T2 on two benchmark tables."),
             ("certgen/resolution_atlas.webp", "Resolution atlas: the ratio ρ²(n) of the benchmark cells by encoding, qualifying cells in colour. Above the dashed line an evaluation cannot resolve the gain of modelling every dependence between columns."),
@@ -177,16 +200,16 @@ PROJECTS = [
                    "  title     = {How Many Samples Does a Generative Evaluation Need? Resolution "
                    "Floors, Exact Tests and the Design of {Wasserstein} Comparisons},\n"
                    "  year      = {2026},\n  publisher = {Zenodo},\n"
-                   "  note      = {Preprint, version 5.1.0},\n"
-                   "  doi       = {10.5281/zenodo.24861930},\n"
-                   "  url       = {https://doi.org/10.5281/zenodo.24861930}\n}\n\n"
+                   "  note      = {Preprint, version 5.2.0},\n"
+                   "  doi       = {10.5281/zenodo.24861929},\n"
+                   "  url       = {https://github.com/kahyaoglu20/certgen/releases/tag/v5.2.0}\n}\n\n"
                    "@misc{kahyaoglu2026certgensoftware,\n  author    = {Kahyao{\\u{g}}lu, {\\\"O}mer},\n"
                    "  title     = {{certgen}: exact tests, detectable differences and sample-size "
                    "design for evaluations of generative models},\n"
                    "  year      = {2026},\n  publisher = {Zenodo},\n"
-                   "  note      = {Software, version 5.1.0},\n"
-                   "  doi       = {10.5281/zenodo.24862007},\n"
-                   "  url       = {https://doi.org/10.5281/zenodo.24862007}\n}"),
+                   "  note      = {Software, version 5.2.0},\n"
+                   "  doi       = {10.5281/zenodo.25584417},\n"
+                   "  url       = {https://doi.org/10.5281/zenodo.25584417}\n}"),
     },
     {
         "slug": "mth-tracker",
