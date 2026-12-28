@@ -87,16 +87,16 @@ PROJECTS = [
         "subtitle": ("Resolution floors, exact tests and the design of Wasserstein comparisons: "
                      "what an evaluation of a generative model with n samples per side can "
                      "resolve, and how many rows it needs."),
-        "status": ("preprint", "Preprint 5.2.0 · in preparation for JMLR"),
+        "status": ("preprint", "Preprint 5.2.1 · in preparation for JMLR"),
         "context": "Graduation project · 2026",
         "repo": f"{GITHUB}/certgen",
         "pdf": "assets/papers/kahyaoglu-certgen-preprint.pdf",
         "pdf2": ("Graduation report (PDF)", "assets/papers/kahyaoglu-certgen-report.pdf"),
         "papers": [
-            ("Manuscript", "Preprint 5.2.0 · 75 pages",
+            ("Manuscript", "Preprint 5.2.1 · 80 pages",
              "The full manuscript, with proofs and experimental details.",
              "assets/papers/kahyaoglu-certgen-preprint.pdf", "certgen/page1.webp"),
-            ("Graduation-project report", "MAT 4901E · December 2026 · 84 pages",
+            ("Graduation-project report", "MAT 4901E · December 2026 · 87 pages",
              "The same work in the report format of my department; also available in Word.",
              "assets/papers/kahyaoglu-certgen-report.pdf", "certgen/report1.webp"),
         ],
@@ -104,7 +104,7 @@ PROJECTS = [
             ("download", "Graduation report (Word)", "assets/papers/kahyaoglu-certgen-report.docx"),
             ("file", "LaTeX source", f"{GITHUB}/certgen/tree/main/paper"),
             ("github", "Release 5.2.0", f"{GITHUB}/certgen/releases/tag/v5.2.0"),
-            ("external", "Archive on Zenodo", "https://doi.org/10.5281/zenodo.25584417"),
+            ("external", "Archive of 5.2.0 on Zenodo", "https://doi.org/10.5281/zenodo.25584417"),
         ],
         "cover": "certgen/overview.webp",
         "page": "certgen/page1.webp",
@@ -164,7 +164,7 @@ PROJECTS = [
             "statistical term, and a plan-pullback bound needs no Lipschitz constant.",
         ],
         "built": [
-            "<code>certgen</code> 5.2.0, a Python library (NumPy and SciPy only) with a command-line "
+            "<code>certgen</code> 5.2.1, a Python library (NumPy and SciPy only) with a command-line "
             "interface: <code>design</code>, <code>test</code>, <code>compare</code>, "
             "<code>evaluate</code>, <code>limit</code>.",
             "One experiment script per measurement, each writing a JSON artifact, under a benchmark "
@@ -185,12 +185,17 @@ PROJECTS = [
             "in two bibliographic indexes or by hand.",
         ],
         "figures": [
-            ("certgen/overview.webp", "The system: a design step from real data alone fixes the level, the power, the margin and a first n before any model is trained; exact tests, an equivalence test and a skill score then evaluate the generated samples, with more generated than real rows where real rows are scarce."),
-            ("certgen/affine.webp", "The plug-in criterion over dilations λ of the data law about its mean: its minimum lies at λ* < 1, so the plug-in distance prefers a contracted generator to the exact one at λ = 1."),
+            ("certgen/overview.webp", "What a measured distance is made of. The same generator of the same table at three sample sizes: its squared distance to the data falls from 8.2 to 6.4 only because n grows; subtracting the bias gives the debiased distance. Below, the three stages of an evaluation, and the evidence."),
+            ("certgen/rows_needed.webp", "How many rows a comparison needs, on every table: the rows per side that resolve half, a quarter and a tenth of the distance of a simple reference generator, in two encodings, against the rows each table has. The encoding matters more than the table."),
+            ("certgen/two_steps.webp", "Where the error of a design arises, on the 16 cells of the two studies. Extrapolating by the square root of n holds everywhere (diamonds); a pilot on real data alone misjudges the spread by up to an order of magnitude (circles), and a pilot on the trained models lowers the error of the predicted power."),
+            ("certgen/corrected_distance.webp", "The corrected distance where the truth is known exactly: the plug-in distance is up to 45 % too large, the geometric correction removes the bias on the scalar-affine family and most of it between laws of full rank, and it overshoots when one law lies on a plane."),
+            ("certgen/affine.webp", "The plug-in distance rewards under-dispersion: over dilations λ of the data law its minimum lies at λ* < 1, so a contracted copy scores up to 13.2 % better than the data law itself."),
+            ("certgen/variance.webp", "The variance at every sample size: the spread of the distance between two samples of one law, and the bound of Theorem 1 over the variance for ten pairs of laws."),
+            ("certgen/unequal.webp", "More generated than real rows on trained models: the bias falls for every model, the spread of a comparison falls at least as fast as predicted for most pairs, and four generated rows per real row save a median factor of 1.71 in real rows."),
             ("certgen/statistics.webp", "Power of the exact permutation test with five statistics, and of the classifier test and MMDAgg on the same draws, against translations, contractions and changes of dependence, and against the Gaussian reference generator T2 on two benchmark tables."),
-            ("certgen/resolution_atlas.webp", "Resolution atlas: the ratio ρ²(n) of the benchmark cells by encoding, qualifying cells in colour. Above the dashed line an evaluation cannot resolve the gain of modelling every dependence between columns."),
-            ("certgen/prescription.webp", "The floor law beyond its fitting grid: the fitted law against floors measured on rows outside the pool, and the calibrated 90 % prescription intervals with the specification envelope."),
+            ("certgen/resolution_atlas.webp", "Resolution atlas: the ratio ρ²(n) of the benchmark cells by encoding, qualifying cells in blue with 90 % intervals and the adult table in orange. In the shaded region an evaluation cannot resolve the gain of modelling every dependence between columns."),
             ("certgen/trained_generators.webp", "Trained generators: observed rejection rates against the power predicted from real data alone, training variance as a multiple of the sampling variance, and the change of the debiased squared distance with n."),
+            ("certgen/prescription.webp", "The floor law beyond its fitting grid: the fitted law against floors measured on rows outside the pool, and the calibrated 90 % prescription intervals with the specification envelope."),
             ("certgen/statistical_term.webp", "The statistical term of latent-generative certificates for standard Gaussian laws, against its bracket by the floor."),
         ],
         "code": ("pip install -e .\ncertgen design real.csv --n 2000 --delta 0.05\n"
@@ -200,9 +205,9 @@ PROJECTS = [
                    "  title     = {How Many Samples Does a Generative Evaluation Need? Resolution "
                    "Floors, Exact Tests and the Design of {Wasserstein} Comparisons},\n"
                    "  year      = {2026},\n  publisher = {Zenodo},\n"
-                   "  note      = {Preprint, version 5.2.0},\n"
+                   "  note      = {Preprint, version 5.2.1},\n"
                    "  doi       = {10.5281/zenodo.24861929},\n"
-                   "  url       = {https://github.com/kahyaoglu20/certgen/releases/tag/v5.2.0}\n}\n\n"
+                   "  url       = {https://github.com/kahyaoglu20/certgen/blob/main/paper/main.pdf}\n}\n\n"
                    "@misc{kahyaoglu2026certgensoftware,\n  author    = {Kahyao{\\u{g}}lu, {\\\"O}mer},\n"
                    "  title     = {{certgen}: exact tests, detectable differences and sample-size "
                    "design for evaluations of generative models},\n"
