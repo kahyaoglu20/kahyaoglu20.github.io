@@ -103,8 +103,8 @@ PROJECTS = [
         "files": [
             ("download", "Graduation report (Word)", "assets/papers/kahyaoglu-certgen-report.docx"),
             ("file", "LaTeX source", f"{GITHUB}/certgen/tree/main/paper"),
-            ("github", "Release 5.2.0", f"{GITHUB}/certgen/releases/tag/v5.2.0"),
-            ("external", "Archive of 5.2.0 on Zenodo", "https://doi.org/10.5281/zenodo.25584417"),
+            ("github", "Release 5.2.1", f"{GITHUB}/certgen/releases/tag/v5.2.1"),
+            ("external", "Archive on Zenodo", "https://doi.org/10.5281/zenodo.25724169"),
         ],
         "cover": "certgen/overview.webp",
         "page": "certgen/page1.webp",
@@ -207,14 +207,14 @@ PROJECTS = [
                    "  year      = {2026},\n  publisher = {Zenodo},\n"
                    "  note      = {Preprint, version 5.2.1},\n"
                    "  doi       = {10.5281/zenodo.24861929},\n"
-                   "  url       = {https://github.com/kahyaoglu20/certgen/blob/main/paper/main.pdf}\n}\n\n"
+                   "  url       = {https://github.com/kahyaoglu20/certgen/releases/tag/v5.2.1}\n}\n\n"
                    "@misc{kahyaoglu2026certgensoftware,\n  author    = {Kahyao{\\u{g}}lu, {\\\"O}mer},\n"
                    "  title     = {{certgen}: exact tests, detectable differences and sample-size "
                    "design for evaluations of generative models},\n"
                    "  year      = {2026},\n  publisher = {Zenodo},\n"
-                   "  note      = {Software, version 5.2.0},\n"
-                   "  doi       = {10.5281/zenodo.25584417},\n"
-                   "  url       = {https://doi.org/10.5281/zenodo.25584417}\n}"),
+                   "  note      = {Software, version 5.2.1},\n"
+                   "  doi       = {10.5281/zenodo.25724169},\n"
+                   "  url       = {https://doi.org/10.5281/zenodo.25724169}\n}"),
     },
     {
         "slug": "mth-tracker",
