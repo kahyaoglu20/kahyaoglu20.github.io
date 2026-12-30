@@ -87,24 +87,24 @@ PROJECTS = [
         "subtitle": ("Resolution floors, exact tests and the design of Wasserstein comparisons: "
                      "what an evaluation of a generative model with n samples per side can "
                      "resolve, and how many rows it needs."),
-        "status": ("preprint", "Preprint 5.2.1 · in preparation for JMLR"),
+        "status": ("preprint", "Preprint 5.3.3 · in preparation for JMLR"),
         "context": "Graduation project · 2026",
         "repo": f"{GITHUB}/certgen",
         "pdf": "assets/papers/kahyaoglu-certgen-preprint.pdf",
         "pdf2": ("Graduation report (PDF)", "assets/papers/kahyaoglu-certgen-report.pdf"),
         "papers": [
-            ("Manuscript", "Preprint 5.2.1 · 80 pages",
+            ("Manuscript", "Preprint 5.3.3 · 91 pages",
              "The full manuscript, with proofs and experimental details.",
              "assets/papers/kahyaoglu-certgen-preprint.pdf", "certgen/page1.webp"),
-            ("Graduation-project report", "MAT 4901E · December 2026 · 87 pages",
+            ("Graduation-project report", "MAT 4901E · December 2026 · 103 pages",
              "The same work in the report format of my department; also available in Word.",
              "assets/papers/kahyaoglu-certgen-report.pdf", "certgen/report1.webp"),
         ],
         "files": [
             ("download", "Graduation report (Word)", "assets/papers/kahyaoglu-certgen-report.docx"),
             ("file", "LaTeX source", f"{GITHUB}/certgen/tree/main/paper"),
-            ("github", "Release 5.2.1", f"{GITHUB}/certgen/releases/tag/v5.2.1"),
-            ("external", "Archive on Zenodo", "https://doi.org/10.5281/zenodo.25724169"),
+            ("github", "Release 5.3.3", f"{GITHUB}/certgen/releases/tag/v5.3.3"),
+            ("external", "Archive on Zenodo", "https://doi.org/10.5281/zenodo.25794981"),
         ],
         "cover": "certgen/overview.webp",
         "page": "certgen/page1.webp",
@@ -116,7 +116,7 @@ PROJECTS = [
             ("30.5 %", "peak false-rejection rate of the re-split test at a nominal 5 %"),
             ("240", "trained generators on 16 encoded tables"),
             ("1.71×", "predicted median saving in real rows with four generated rows per real row"),
-            ("13.3×", "peak training variance as a multiple of sampling variance"),
+            ("3.9×", "peak training variance as a multiple of sampling variance"),
         ],
         "tags": ["Optimal transport", "Wasserstein distance", "Permutation tests",
                  "Power analysis", "Lean 4", "Python"],
@@ -150,21 +150,23 @@ PROJECTS = [
             "generators whose precision does not depend on the dimension. The natural alternative "
             "test, which "
             "compares the observed distance with re-splits of the real data, rejected a fresh "
-            "sample of the data law in up to 30.5 % of trials at a nominal 5 %. Generated rows are "
-            "free: four per real row cut the real rows a comparison needs by a predicted median "
-            "factor of 1.71.",
+            "sample of the data law in up to 30.5 % of trials at a nominal 5 %. Generated rows cost "
+            "computing time but no real data: four per real row cut the real rows a comparison needs "
+            "by a predicted median factor of 1.71.",
             "A study of twelve public tables and four encodings, under a protocol fixed in advance, "
             "measures floor laws, resolution and the rows that a target difference needs. On 240 "
             "trained generators and 16 encoded tables, some with categorical columns, the median "
             "spread of the comparisons followed the sample-size rule within 21 % on each. A pilot "
             "on real data alone, however, misjudged the spread of trained models by factors from "
             "0.11 to 13.8; a short pilot on the models themselves lowered the error of the "
-            "predicted power by 36 % in a confirmatory study. Training variance reached 13.3 times "
-            "the sampling variance. For latent-generative Wasserstein certificates, the floor brackets the "
+            "predicted power by 36 % in a confirmatory study. Training variance reached 3.9 times "
+            "the sampling variance. On tables whose variance sits in a few extreme rows the comparison "
+            "has to be made in normal scores, because on the raw columns the test rejects too "
+            "often. For latent-generative Wasserstein certificates, the floor brackets the "
             "statistical term, and a plan-pullback bound needs no Lipschitz constant.",
         ],
         "built": [
-            "<code>certgen</code> 5.2.1, a Python library (NumPy and SciPy only) with a command-line "
+            "<code>certgen</code> 5.3.3, a Python library (NumPy and SciPy only) with a command-line "
             "interface: <code>design</code>, <code>test</code>, <code>compare</code>, "
             "<code>evaluate</code>, <code>limit</code>.",
             "One experiment script per measurement, each writing a JSON artifact, under a benchmark "
@@ -205,16 +207,16 @@ PROJECTS = [
                    "  title     = {How Many Samples Does a Generative Evaluation Need? Resolution "
                    "Floors, Exact Tests and the Design of {Wasserstein} Comparisons},\n"
                    "  year      = {2026},\n  publisher = {Zenodo},\n"
-                   "  note      = {Preprint, version 5.2.1},\n"
+                   "  note      = {Preprint, version 5.3.3},\n"
                    "  doi       = {10.5281/zenodo.24861929},\n"
-                   "  url       = {https://github.com/kahyaoglu20/certgen/releases/tag/v5.2.1}\n}\n\n"
+                   "  url       = {https://github.com/kahyaoglu20/certgen/releases/tag/v5.3.3}\n}\n\n"
                    "@misc{kahyaoglu2026certgensoftware,\n  author    = {Kahyao{\\u{g}}lu, {\\\"O}mer},\n"
                    "  title     = {{certgen}: exact tests, detectable differences and sample-size "
                    "design for evaluations of generative models},\n"
                    "  year      = {2026},\n  publisher = {Zenodo},\n"
-                   "  note      = {Software, version 5.2.1},\n"
-                   "  doi       = {10.5281/zenodo.25724169},\n"
-                   "  url       = {https://doi.org/10.5281/zenodo.25724169}\n}"),
+                   "  note      = {Software, version 5.3.3},\n"
+                   "  doi       = {10.5281/zenodo.25794981},\n"
+                   "  url       = {https://doi.org/10.5281/zenodo.25794981}\n}"),
     },
     {
         "slug": "mth-tracker",
