@@ -104,7 +104,8 @@ PROJECTS = [
             ("download", "Graduation report (Word)", "assets/papers/kahyaoglu-certgen-report.docx"),
             ("file", "LaTeX source", f"{GITHUB}/certgen/tree/main/paper"),
             ("github", "Release 5.3.3", f"{GITHUB}/certgen/releases/tag/v5.3.3"),
-            ("external", "Archive on Zenodo", "https://doi.org/10.5281/zenodo.25794981"),
+            ("external", "Preprint on Zenodo", "https://doi.org/10.5281/zenodo.25795196"),
+            ("external", "Software on Zenodo", "https://doi.org/10.5281/zenodo.25794981"),
         ],
         "cover": "certgen/overview.webp",
         "page": "certgen/page1.webp",
@@ -208,8 +209,8 @@ PROJECTS = [
                    "Floors, Exact Tests and the Design of {Wasserstein} Comparisons},\n"
                    "  year      = {2026},\n  publisher = {Zenodo},\n"
                    "  note      = {Preprint, version 5.3.3},\n"
-                   "  doi       = {10.5281/zenodo.24861929},\n"
-                   "  url       = {https://github.com/kahyaoglu20/certgen/releases/tag/v5.3.3}\n}\n\n"
+                   "  doi       = {10.5281/zenodo.25795196},\n"
+                   "  url       = {https://doi.org/10.5281/zenodo.25795196}\n}\n\n"
                    "@misc{kahyaoglu2026certgensoftware,\n  author    = {Kahyao{\\u{g}}lu, {\\\"O}mer},\n"
                    "  title     = {{certgen}: exact tests, detectable differences and sample-size "
                    "design for evaluations of generative models},\n"
